@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#080808"/>
+  <rect x="0" y="54" width="64" height="10" fill="#00ff66"/>
+  <text x="29" y="44" text-anchor="middle" font-family="Consolas, 'JetBrains Mono', monospace" font-weight="700" font-size="40" fill="#ffffff">B</text>
+  <rect x="45" y="36" width="8" height="8" fill="#e10600"/>
+</svg>

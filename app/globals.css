@@ -1,0 +1,184 @@
+/*
+ * Fonts are self-hosted (@fontsource) so they never depend on a build-time download.
+ * Archivo at its expanded width sets the headings: wide, heavy letters in the spirit of F1's own
+ * lettering (which is not licensed for other sites). Titillium Web, a technical sans with a
+ * motorsport feel, sets the text. JetBrains Mono is only for real figures: dates, scores, CGPA.
+ */
+@import '@fontsource/titillium-web/400.css';
+@import '@fontsource/titillium-web/600.css';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/archivo/wdth-italic.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-body: 'Titillium Web';
+  --font-display: 'Archivo Variable';
+  --font-jetbrains-mono: 'JetBrains Mono Variable';
+
+  /* Graphite ramp, nudged cool toward the dusk sky of the track photo */
+  --pit: #0b0c0e;
+  --page: #0e0f11;
+  --card: #141518;
+  --raised: #1b1d21;
+  --line: rgba(236, 237, 239, 0.08);
+  --line-strong: rgba(236, 237, 239, 0.14);
+
+  --fg: #ecedef; /* livery off-white */
+  --fg-2: #a3a6ad;
+  --fg-3: #80848c;
+
+  /* MP4/5 livery red: primary action, active sector, the sector stripe. Nothing else. */
+  --livery: #e10600;
+  --livery-hover: #c70500;
+
+  --positive: #4cc38a;
+  --negative: #e5484d;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  overflow-x: hidden;
+  background-color: var(--page);
+}
+
+body {
+  background-color: var(--page);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: var(--fg);
+  color: var(--page);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * The one F1 shape: corners cut at top right and bottom left, like a timing-screen tab.
+ * Fixed px so the cut doesn't stretch with width. The primary button uses .chamfer; large
+ * cards use .chamfer-card, a bigger cut with the outline carried along it.
+ */
+.chamfer {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/*
+ * The clip removes the border at the two cut corners, so each corner gets a 1px diagonal line
+ * drawn just inside the cut: a gradient across a --cut-sized square whose 50% line is exactly
+ * the cut edge. Set --edge to change the outline colour (hover, for example).
+ */
+.chamfer-card {
+  --cut: 24px;
+  --edge: var(--line);
+  position: relative;
+  border: 1px solid var(--edge);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+.chamfer-card::before,
+.chamfer-card::after {
+  content: '';
+  position: absolute;
+  z-index: 10;
+  width: var(--cut);
+  height: var(--cut);
+  pointer-events: none;
+}
+.chamfer-card::before {
+  top: -1px;
+  right: -1px;
+  background: linear-gradient(
+    to top right,
+    transparent calc(50% - 1px),
+    var(--edge) calc(50% - 1px),
+    var(--edge) 50%,
+    transparent 50%
+  );
+}
+.chamfer-card::after {
+  bottom: -1px;
+  left: -1px;
+  background: linear-gradient(
+    to bottom left,
+    transparent calc(50% - 1px),
+    var(--edge) calc(50% - 1px),
+    var(--edge) 50%,
+    transparent 50%
+  );
+}
+
+/* 3D scene layer */
+.canvas-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.canvas-container canvas {
+  display: block;
+}
+
+@media (max-width: 767px) {
+  .canvas-container {
+    display: none;
+  }
+}
+
+/* Content sections after the hero sit on the page surface; the hero shows the scene */
+.section {
+  position: relative;
+  z-index: 10;
+  background-color: rgba(14, 15, 17, 0.94);
+  border-top: 1px solid var(--line);
+}
+
+.hud-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.hud-overlay > * {
+  pointer-events: auto;
+}
+
+/* Headings use Archivo's expanded width (its wdth axis runs 62-125%). */
+@layer utilities {
+  .font-display {
+    font-stretch: 125%;
+  }
+}
