@@ -10,7 +10,7 @@ An F1-themed portfolio. A 3D McLaren MP4/5 sits parked on a race-track photo; dr
 
 1. **Home**: name, role and the parked car.
 2. **About**: a short summary, experience and education.
-3. **Projects**: six projects with filters. Featured projects with a screenshot of the live app get a wide card.
+3. **Projects**: seven projects with filters. Featured projects with a screenshot of the live app get a wide card.
 4. **Skills**: languages, ML and deep learning, frontend, backend, CS fundamentals and tools, grouped by area.
 5. **Contact**: email, GitHub, LinkedIn and LeetCode, plus a form that emails messages through Resend.
 
