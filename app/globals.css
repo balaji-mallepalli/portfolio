@@ -20,7 +20,8 @@
   --font-jetbrains-mono: 'JetBrains Mono Variable';
 
   /* Graphite ramp, nudged cool toward the dusk sky of the track photo */
-  --pit: #0b0c0e;
+  --pit-rgb: 11 12 14; /* channels, so Tailwind can add opacity (bg-pit/85) */
+  --pit: rgb(var(--pit-rgb));
   --page: #0e0f11;
   --card: #141518;
   --raised: #1b1d21;

@@ -16,7 +16,7 @@ const config: Config = {
     extend: {
       colors: {
         // Surfaces, deepest to most raised
-        pit: 'var(--pit)', // deepest: header, preloader, footer
+        pit: 'rgb(var(--pit-rgb) / <alpha-value>)', // deepest: header, preloader, footer
         page: 'var(--page)',
         card: 'var(--card)',
         raised: 'var(--raised)',
